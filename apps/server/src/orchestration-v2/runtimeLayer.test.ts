@@ -4153,6 +4153,45 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         DateTime.toEpochMillis(untaggedShell.updatedAt),
       );
 
+      for (const [step, groupId, orderKey, expectedGroup, expectedKey] of [
+        ["join", "release", "a0", "release", "a0"],
+        ["reorder", "release", "a5", "release", "a5"],
+        ["keep-key", "release", undefined, "release", "a5"],
+        ["switch-group", "later", undefined, "later", null],
+        ["leave", null, undefined, undefined, undefined],
+      ] as const) {
+        yield* orchestrator.dispatch({
+          type: "thread.group.set",
+          commandId: CommandId.make(`runtime-layer-lifecycle-group-${step}`),
+          threadId,
+          groupId,
+          ...(orderKey === undefined ? {} : { orderKey }),
+        });
+        const shell = shellOf(yield* orchestrator.getShellSnapshot());
+        assert.equal(shell.groupId, expectedGroup, step);
+        assert.equal(shell.groupOrderKey, expectedKey, step);
+      }
+      yield* orchestrator.dispatch({
+        type: "thread.color.set",
+        commandId: CommandId.make("runtime-layer-lifecycle-color"),
+        threadId,
+        color: "teal",
+      });
+      assert.equal(shellOf(yield* orchestrator.getShellSnapshot()).color, "teal");
+      yield* orchestrator.dispatch({
+        type: "thread.color.set",
+        commandId: CommandId.make("runtime-layer-lifecycle-color-clear"),
+        threadId,
+        color: null,
+      });
+      const groupedShell = shellOf(yield* orchestrator.getShellSnapshot());
+      assert.isUndefined(groupedShell.color);
+      // Grouping and colors are not activity either.
+      assert.equal(
+        DateTime.toEpochMillis(groupedShell.updatedAt),
+        DateTime.toEpochMillis(untaggedShell.updatedAt),
+      );
+
       const preAutoProjection = yield* orchestrator.getThreadProjection(threadId);
       const staleAutoSettle = yield* orchestrator
         .dispatch({

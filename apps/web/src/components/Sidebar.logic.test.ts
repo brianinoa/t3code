@@ -20,6 +20,9 @@ import {
   getFallbackThreadIdAfterDelete,
   orderItemsByPreferredIds,
   pinOrderKeyBetween,
+  planThreadGroupDrop,
+  sidebarThreadGroupDropId,
+  splitThreadsByUserGroup,
   resolveSidebarSweepKeys,
   resolveThreadStatusPill,
   resolveWindowTitleThreadStatus,
@@ -1770,5 +1773,100 @@ describe("filterSidebarProjectScopeItems", () => {
 
     expect(filter("")).toEqual([ADD_PROJECT_SCOPE_ITEM_VALUE, "all", "p1"]);
     expect(filter("project")).toEqual(["p1"]);
+  });
+});
+
+describe("sidebar thread groups", () => {
+  const row = (id: string, groupId: string | null, groupOrderKey: string | null = null) => ({
+    id,
+    environmentId: "env",
+    groupId,
+    groupOrderKey,
+  });
+
+  it("splits threads into groups in group order and sorts members by their keys", () => {
+    const { folders, ungrouped } = splitThreadsByUserGroup(
+      [{ id: "b" }, { id: "a" }],
+      [row("1", "a", "m"), row("2", null), row("3", "a", "c"), row("4", "gone"), row("5", "a")],
+    );
+    expect(folders.map((folder) => [folder.group.id, folder.threads.map((t) => t.id)])).toEqual([
+      ["b", []],
+      ["a", ["3", "1", "5"]],
+    ]);
+    expect(ungrouped.map((thread) => thread.id)).toEqual(["2", "4"]);
+  });
+
+  const folders = [
+    { groupId: "a", keys: ["t1", "t2"] },
+    { groupId: "b", keys: [] },
+  ];
+  const groupOrderKeyByKey = new Map([
+    ["t1", "h"],
+    ["t2", "p"],
+  ]);
+
+  it("puts a thread dropped on a group header first in that group", () => {
+    const drop = planThreadGroupDrop({
+      activeKey: "x",
+      overId: sidebarThreadGroupDropId("a"),
+      movingDown: true,
+      folders,
+      groupOrderKeyByKey,
+    });
+    expect(drop?.kind).toBe("assign");
+    if (drop?.kind !== "assign") return;
+    expect(drop.groupId).toBe("a");
+    const moved = drop.assignments.find((assignment) => assignment.key === "x")!;
+    expect(moved.orderKey < "h").toBe(true);
+  });
+
+  it("moves a thread into an empty group", () => {
+    const drop = planThreadGroupDrop({
+      activeKey: "t1",
+      overId: sidebarThreadGroupDropId("b"),
+      movingDown: true,
+      folders,
+      groupOrderKeyByKey,
+    });
+    expect(drop).toMatchObject({ kind: "assign", groupId: "b" });
+    if (drop?.kind === "assign") expect(drop.assignments.map((a) => a.key)).toEqual(["t1"]);
+  });
+
+  it("reorders within a group by the drop direction", () => {
+    const drop = planThreadGroupDrop({
+      activeKey: "t1",
+      overId: "t2",
+      movingDown: true,
+      folders,
+      groupOrderKeyByKey,
+    });
+    expect(drop?.kind).toBe("assign");
+    if (drop?.kind !== "assign") return;
+    expect(drop.assignments).toHaveLength(1);
+    expect(drop.assignments[0]!.orderKey > "p").toBe(true);
+  });
+
+  it("takes a grouped thread out when it lands outside every group", () => {
+    expect(
+      planThreadGroupDrop({
+        activeKey: "t1",
+        overId: "elsewhere",
+        movingDown: true,
+        folders,
+        groupOrderKeyByKey,
+      }),
+    ).toEqual({ kind: "leave" });
+  });
+
+  it("leaves ungrouped drops to the section logic", () => {
+    expect(
+      planThreadGroupDrop({
+        activeKey: "x",
+        overId: "elsewhere",
+        movingDown: true,
+        folders,
+        groupOrderKeyByKey,
+      }),
+    ).toBeNull();
   });
 });

@@ -9750,7 +9750,7 @@
   "abd89e9eefedf11b": "Concluído",
   "18d166056c1ab6ff": "Parar de compartilhar",
   "7a2d510eac9e4587": "Link de convidado expirado",
-  "a43197fc01c3931b": "Não foi possível mover a conversa.",
+  "a43197fc01c3931b": "Não foi possível mover a thread.",
   "f8aff030f772cdeb": "Máquina na qual continuar",
   "95aa1ee493ef0d9d": "Consultando as máquinas vinculadas…",
   "3142a6397a47397d": "Escolha uma máquina",
@@ -22750,5 +22750,32 @@
         "other": ["Tentou verificar os servidores MCP ", ["count"], " vezes"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Renomear grupo",
+  "fdfb2d08d096ce4e": "Cor",
+  "3026ad2d799b6f53": "Nenhuma",
+  "8c59b20c09136517": "Mover grupo para cima",
+  "aad56c52d5fc9c1d": "Mover grupo para baixo",
+  "f5abe37d221769d7": "Novo grupo…",
+  "271a68d16e86b149": "Excluir grupo",
+  "4dde805c813abbe5": ["Excluir o grupo \"", ["name"], "\"?"],
+  "b9de69a9531f55bb": "As threads voltam para a lista principal. Nenhuma thread é excluída.",
+  "33962348ad3d9796": "Arraste threads para cá",
+  "669c784b985cb4fd": "Trabalho de lançamento",
+  "f890146a188a88d1": "Novo grupo",
+  "9061c9db0c7c9863": "Renomear grupo",
+  "0a75196df2aa988a": "Criar grupo",
+  "fdc11021c5b6394b": "Vermelho",
+  "c97d5420b0e8e85c": "Laranja",
+  "cc35fd299c0eb064": "Amarelo",
+  "2643d950f242d2e4": "Verde",
+  "2386b77c61b87b05": "Verde-azulado",
+  "f78df56be9c317a2": "Azul",
+  "f8c701cd74cd893c": "Roxo",
+  "70fa0f2b9aad63ad": "Rosa",
+  "acddde18cffaf642": "Mover para grupo",
+  "78b96e6088c4cb45": "Remover do grupo",
+  "139c949712dcfe14": "Cor",
+  "726c1ca1320813bf": "Não foi possível mover a thread",
+  "ab235d350836b376": "Não foi possível alterar a cor da thread"
 }

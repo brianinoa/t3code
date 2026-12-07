@@ -1,4 +1,5 @@
-import type { ContextMenuItem } from "@t3tools/contracts";
+import type { ContextMenuItem, SidebarThreadGroup, ThreadColor } from "@t3tools/contracts";
+import { THREAD_COLORS } from "@t3tools/contracts";
 import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
 import { msg } from "gt-react";
 
@@ -19,6 +20,13 @@ export type ThreadActionMenuId =
   | "auto-settle:disabled"
   | "snooze"
   | `snooze:${string}`
+  | "group"
+  | "group:none"
+  | "group:new"
+  | `group:id:${string}`
+  | "color"
+  | "color:none"
+  | `color:${ThreadColor}`
   | "unsnooze"
   | "rename"
   | "regenerate-title"
@@ -132,6 +140,81 @@ export interface ThreadActionMenuState {
   readonly canMoveWorkspace?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
+  /** Present when the thread's server stores sidebar groups and colors. */
+  readonly grouping?:
+    | {
+        readonly groups: ReadonlyArray<SidebarThreadGroup>;
+        readonly groupId: string | null;
+        readonly color: ThreadColor | null;
+      }
+    | undefined;
+}
+
+export function threadColorLabel(color: ThreadColor, resolve: MessageResolver = m): string {
+  switch (color) {
+    case "red":
+      return resolve(msg({ context: "color name" })`Red`);
+    case "orange":
+      return resolve(msg({ context: "color name" })`Orange`);
+    case "yellow":
+      return resolve(msg({ context: "color name" })`Yellow`);
+    case "green":
+      return resolve(msg({ context: "color name" })`Green`);
+    case "teal":
+      return resolve(msg({ context: "color name" })`Teal`);
+    case "blue":
+      return resolve(msg({ context: "color name" })`Blue`);
+    case "purple":
+      return resolve(msg({ context: "color name" })`Purple`);
+    case "pink":
+      return resolve(msg({ context: "color name" })`Pink`);
+  }
+}
+
+function threadGroupingMenuItems(
+  grouping: NonNullable<ThreadActionMenuState["grouping"]>,
+  resolve: MessageResolver,
+): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
+  return [
+    {
+      id: "group",
+      label: resolve(msg("Move to group")),
+      icon: "folder",
+      separatorBefore: true,
+      children: [
+        ...grouping.groups.map((group) => ({
+          id: `group:id:${group.id}` as const,
+          label: group.name,
+          checked: grouping.groupId === group.id,
+        })),
+        {
+          id: "group:new" as const,
+          label: resolve(msg("New group…")),
+          separatorBefore: grouping.groups.length > 0,
+        },
+        ...(grouping.groupId === null
+          ? []
+          : [{ id: "group:none" as const, label: resolve(msg("Remove from group")) }]),
+      ],
+    },
+    {
+      id: "color",
+      label: resolve(msg({ context: "submenu to pick a thread color" })`Color`),
+      icon: "palette",
+      children: [
+        {
+          id: "color:none" as const,
+          label: resolve(msg({ context: "no color" })`None`),
+          checked: grouping.color === null,
+        },
+        ...THREAD_COLORS.map((color) => ({
+          id: `color:${color}` as const,
+          label: threadColorLabel(color, resolve),
+          checked: grouping.color === color,
+        })),
+      ],
+    },
+  ];
 }
 
 /** Local navigation, read markers, and copying remain available to read-only clients. */
@@ -229,6 +312,7 @@ export function buildThreadActionMenuItems(
               },
         ]
       : []),
+    ...(state.grouping ? threadGroupingMenuItems(state.grouping, resolve) : []),
     {
       id: "rename",
       label: resolve(msg("Rename thread")),

@@ -46,7 +46,15 @@ While enabled, Active is sorted by most recent return (manual reordering is paus
 
 ### Group threads by project (beta)
 
-Enable **Settings → Labs → Boring sidebar (group by project)** on web/desktop (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and sidebar drag-reordering are disabled (dragging a thread onto the composer still works).
+Enable **Settings → Labs → Boring sidebar (group by project)** on web/desktop (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and sidebar drag-reordering are disabled, except for dragging threads into and out of your own groups (dragging a thread onto the composer still works).
+
+### Your own groups and colors
+
+On web/desktop, choose **Move to group → New group…** from a thread's menu to create a group, then drag threads onto its header or between its threads to add and order them. Drag a thread out of the group, or choose **Remove from group**, to take it out. Right-click a group to rename, color, reorder, or delete it; deleting a group never deletes its threads.
+
+- Groups hold active threads and sit above project folders or the Active list. A thread can be in one group at a time. A grouped thread that you pin, snooze, or settle moves to that section and returns to its group when it becomes active again.
+- Choose **Color** from a thread's menu to mark its row with a colored stripe.
+- Groups, their order, and colors sync across your devices through your servers. Servers that are offline when you change a group pick up the change the next time you edit groups while they're connected. Threads on servers that need an update can't join groups.
 
 ## Settle, snooze, and archive
 

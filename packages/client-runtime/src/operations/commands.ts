@@ -27,6 +27,8 @@ import {
   type RuntimeMode,
   type RuntimeRequestId,
   type ThreadId,
+  type ThreadColor,
+  type ThreadGroupId,
   type ThreadToolOverrides,
   type ThreadEnvMode,
   type UploadChatAttachment,
@@ -133,6 +135,15 @@ export interface ReorderPinnedThreadInput extends ThreadCommandInput {
 
 export interface ReorderActiveThreadInput extends ThreadCommandInput {
   readonly orderKey: string;
+}
+
+export interface SetThreadGroupInput extends ThreadCommandInput {
+  readonly groupId: ThreadGroupId | null;
+  readonly orderKey?: string;
+}
+
+export interface SetThreadColorInput extends ThreadCommandInput {
+  readonly color: ThreadColor | null;
 }
 
 export interface SnoozeThreadInput extends ThreadCommandInput {
@@ -681,6 +692,29 @@ export const reorderActiveThread = Effect.fn("EnvironmentCommands.reorderActiveT
     commandId: yield* allocateCommandId(input),
     threadId: input.threadId,
     orderKey: input.orderKey,
+  });
+});
+
+export const setThreadGroup = Effect.fn("EnvironmentCommands.setThreadGroup")(function* (
+  input: SetThreadGroupInput,
+) {
+  return yield* dispatch({
+    type: "thread.group.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    groupId: input.groupId,
+    ...(input.orderKey === undefined ? {} : { orderKey: input.orderKey }),
+  });
+});
+
+export const setThreadColor = Effect.fn("EnvironmentCommands.setThreadColor")(function* (
+  input: SetThreadColorInput,
+) {
+  return yield* dispatch({
+    type: "thread.color.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    color: input.color,
   });
 });
 

@@ -51,6 +51,7 @@ import { AuthMcpClientAccess } from "./auth.ts";
 import { ChatAttachment } from "./chatAttachment.ts";
 import { ThreadGuestShare } from "./guestShare.ts";
 import { StoredThreadTags, ThreadTag } from "./threadTags.ts";
+import { StoredThreadColor, ThreadColor, ThreadGroupId } from "./threadGroups.ts";
 import { ThreadTitleRegenerationOutcome } from "./threadTitle.ts";
 import { ThreadToolOverrides } from "./agentTools.ts";
 import {
@@ -614,6 +615,10 @@ export const OrchestrationV2AppThread = Schema.Struct({
   autoSettleDisabledAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
   pinOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
+  /** The sidebar group this thread sits in; absent or null means none. */
+  groupId: Schema.optional(Schema.NullOr(ThreadGroupId)),
+  groupOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
+  color: Schema.optional(StoredThreadColor),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
   /** MCP servers and skills this thread switches on or off. Absent: tools follow settings. */
@@ -2326,6 +2331,8 @@ export const OrchestrationV2DomainEvent = Schema.Union([
       "thread.pin-reordered",
       "thread.active-reordered",
       "thread.tags-updated",
+      "thread.group-updated",
+      "thread.color-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
       "thread.marked-unread",
@@ -2598,6 +2605,10 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   autoSettleDisabledAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
   pinOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
+  /** The sidebar group this thread sits in; absent or null means none. */
+  groupId: Schema.optional(Schema.NullOr(ThreadGroupId)),
+  groupOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
+  color: Schema.optional(StoredThreadColor),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
   /** MCP servers and skills this thread switches on or off. Absent: tools follow settings. */
@@ -3301,6 +3312,8 @@ export const OrchestrationV2DomainEventJson = Schema.Union([
       "thread.pin-reordered",
       "thread.active-reordered",
       "thread.tags-updated",
+      "thread.group-updated",
+      "thread.color-updated",
       "thread.tool-overrides-updated",
       "thread.visited",
       "thread.marked-unread",
@@ -3577,6 +3590,20 @@ export const OrchestrationV2Command = Schema.Union([
     type: Schema.Literal("thread.unpin"),
     commandId: CommandId,
     threadId: ThreadId,
+  }),
+  Schema.Struct({
+    /** Moves the thread into a group (or out, with null) at `orderKey`, or reorders it there. */
+    type: Schema.Literal("thread.group.set"),
+    commandId: CommandId,
+    threadId: ThreadId,
+    groupId: Schema.NullOr(ThreadGroupId),
+    orderKey: Schema.optional(TrimmedNonEmptyString),
+  }),
+  Schema.Struct({
+    type: Schema.Literal("thread.color.set"),
+    commandId: CommandId,
+    threadId: ThreadId,
+    color: Schema.NullOr(ThreadColor),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.tag.set"),

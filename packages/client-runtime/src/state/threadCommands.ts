@@ -59,6 +59,8 @@ import {
   reorderPinnedThread,
   reorderActiveThread,
   setThreadAutoSettle,
+  setThreadColor,
+  setThreadGroup,
   settleThread,
   snoozeThread,
   startThreadTurn,
@@ -354,6 +356,18 @@ export function createThreadEnvironmentAtoms<R, E>(
     reorderActive: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:reorder-active",
       execute: withShellReceipt(reorderActiveThread),
+      scheduler,
+      concurrency,
+    }),
+    setGroup: createEnvironmentCommand(runtime, {
+      label: "environment-data:commands:thread:set-group",
+      execute: withShellReceipt(setThreadGroup),
+      scheduler,
+      concurrency,
+    }),
+    setColor: createEnvironmentCommand(runtime, {
+      label: "environment-data:commands:thread:set-color",
+      execute: withShellReceipt(setThreadColor),
       scheduler,
       concurrency,
     }),
@@ -717,6 +731,19 @@ export function createThreadEnvironmentAtoms<R, E>(
     reorderActive: optimistic.wrap(commands.reorderActive, (thread, input) => ({
       ...thread,
       activeOrderKey: input.orderKey,
+    })),
+    setGroup: optimistic.wrap(commands.setGroup, (thread, input) => ({
+      ...thread,
+      groupId: input.groupId,
+      groupOrderKey:
+        input.groupId === null
+          ? null
+          : (input.orderKey ??
+            (thread.groupId === input.groupId ? (thread.groupOrderKey ?? null) : null)),
+    })),
+    setColor: optimistic.wrap(commands.setColor, (thread, input) => ({
+      ...thread,
+      color: input.color,
     })),
     // Shown at once, so a composer that releases its accepted pick keeps showing it.
     setModelSelection: optimistic.wrap(commands.setModelSelection, (thread, input) => ({

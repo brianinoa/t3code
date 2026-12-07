@@ -22587,5 +22587,32 @@
         "other": ["Försökte kontrollera MCP-servrar ", ["count"], " gånger"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Byt namn på grupp",
+  "fdfb2d08d096ce4e": "Färg",
+  "3026ad2d799b6f53": "Ingen",
+  "8c59b20c09136517": "Flytta upp gruppen",
+  "aad56c52d5fc9c1d": "Flytta ned gruppen",
+  "f5abe37d221769d7": "Ny grupp…",
+  "271a68d16e86b149": "Ta bort grupp",
+  "4dde805c813abbe5": ["Ta bort gruppen ”", ["name"], "”?"],
+  "b9de69a9531f55bb": "Dess trådar flyttas tillbaka till huvudlistan. Inga trådar tas bort.",
+  "33962348ad3d9796": "Dra trådar hit",
+  "669c784b985cb4fd": "Releasearbete",
+  "f890146a188a88d1": "Ny grupp",
+  "9061c9db0c7c9863": "Byt namn på grupp",
+  "0a75196df2aa988a": "Skapa grupp",
+  "fdc11021c5b6394b": "Röd",
+  "c97d5420b0e8e85c": "Orange",
+  "cc35fd299c0eb064": "Gul",
+  "2643d950f242d2e4": "Grön",
+  "2386b77c61b87b05": "Blågrön",
+  "f78df56be9c317a2": "Blå",
+  "f8c701cd74cd893c": "Lila",
+  "70fa0f2b9aad63ad": "Rosa",
+  "acddde18cffaf642": "Flytta till grupp",
+  "78b96e6088c4cb45": "Ta bort från grupp",
+  "139c949712dcfe14": "Färg",
+  "726c1ca1320813bf": "Det gick inte att flytta tråden",
+  "ab235d350836b376": "Det gick inte att ändra trådens färg"
 }

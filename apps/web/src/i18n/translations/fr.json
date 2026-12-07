@@ -22845,5 +22845,32 @@
         "other": ["Tentative de vérification des serveurs MCP ", ["count"], " fois"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Renommer le groupe",
+  "fdfb2d08d096ce4e": "Couleur",
+  "3026ad2d799b6f53": "Aucune",
+  "8c59b20c09136517": "Monter le groupe",
+  "aad56c52d5fc9c1d": "Descendre le groupe",
+  "f5abe37d221769d7": "Nouveau groupe…",
+  "271a68d16e86b149": "Supprimer le groupe",
+  "4dde805c813abbe5": ["Supprimer le groupe « ", ["name"], " » ?"],
+  "b9de69a9531f55bb": "Ses fils retournent dans la liste principale. Aucun fil n’est supprimé.",
+  "33962348ad3d9796": "Faites glisser des fils ici",
+  "669c784b985cb4fd": "Travail de version",
+  "f890146a188a88d1": "Nouveau groupe",
+  "9061c9db0c7c9863": "Renommer le groupe",
+  "0a75196df2aa988a": "Créer le groupe",
+  "fdc11021c5b6394b": "Rouge",
+  "c97d5420b0e8e85c": "Orange",
+  "cc35fd299c0eb064": "Jaune",
+  "2643d950f242d2e4": "Vert",
+  "2386b77c61b87b05": "Bleu canard",
+  "f78df56be9c317a2": "Bleu",
+  "f8c701cd74cd893c": "Violet",
+  "70fa0f2b9aad63ad": "Rose",
+  "acddde18cffaf642": "Déplacer vers un groupe",
+  "78b96e6088c4cb45": "Retirer du groupe",
+  "139c949712dcfe14": "Couleur",
+  "726c1ca1320813bf": "Impossible de déplacer le fil",
+  "ab235d350836b376": "Impossible de changer la couleur du fil"
 }

@@ -34,6 +34,10 @@ const COMMAND_FEATURES: {
   "thread.archive": () => ({ feature: "thread.archive" }),
   "thread.snooze": () => ({ feature: "thread.snooze" }),
   "thread.pin": () => ({ feature: "thread.pin" }),
+  "thread.group.set": (command) =>
+    use("thread.group.set", command.groupId === null ? "remove" : "add"),
+  "thread.color.set": (command) =>
+    use("thread.color.set", command.color === null ? "remove" : "add"),
   "thread.settle": () => ({ feature: "thread.settle" }),
   "thread.pull-request.link": () => ({ feature: "thread.pull_request.link" }),
   "thread.pull-request.watch": (command) =>

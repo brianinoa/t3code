@@ -22734,5 +22734,32 @@
         "other": ["Intentó revisar los servidores MCP ", ["count"], " veces"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Cambiar nombre del grupo",
+  "fdfb2d08d096ce4e": "Color",
+  "3026ad2d799b6f53": "Ninguno",
+  "8c59b20c09136517": "Subir grupo",
+  "aad56c52d5fc9c1d": "Bajar grupo",
+  "f5abe37d221769d7": "Nuevo grupo…",
+  "271a68d16e86b149": "Eliminar grupo",
+  "4dde805c813abbe5": ["¿Eliminar el grupo «", ["name"], "»?"],
+  "b9de69a9531f55bb": "Sus hilos vuelven a la lista principal. No se elimina ningún hilo.",
+  "33962348ad3d9796": "Arrastra hilos aquí",
+  "669c784b985cb4fd": "Trabajo de lanzamiento",
+  "f890146a188a88d1": "Nuevo grupo",
+  "9061c9db0c7c9863": "Cambiar nombre del grupo",
+  "0a75196df2aa988a": "Crear grupo",
+  "fdc11021c5b6394b": "Rojo",
+  "c97d5420b0e8e85c": "Naranja",
+  "cc35fd299c0eb064": "Amarillo",
+  "2643d950f242d2e4": "Verde",
+  "2386b77c61b87b05": "Verde azulado",
+  "f78df56be9c317a2": "Azul",
+  "f8c701cd74cd893c": "Morado",
+  "70fa0f2b9aad63ad": "Rosa",
+  "acddde18cffaf642": "Mover a grupo",
+  "78b96e6088c4cb45": "Quitar del grupo",
+  "139c949712dcfe14": "Color",
+  "726c1ca1320813bf": "No se pudo mover el hilo",
+  "ab235d350836b376": "No se pudo cambiar el color del hilo"
 }

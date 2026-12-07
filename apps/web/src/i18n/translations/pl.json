@@ -24369,5 +24369,32 @@
         "other": ["Próbowano sprawdzić serwery MCP ", ["count"], " razy"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Zmień nazwę grupy",
+  "fdfb2d08d096ce4e": "Kolor",
+  "3026ad2d799b6f53": "Brak",
+  "8c59b20c09136517": "Przenieś grupę w górę",
+  "aad56c52d5fc9c1d": "Przenieś grupę w dół",
+  "f5abe37d221769d7": "Nowa grupa…",
+  "271a68d16e86b149": "Usuń grupę",
+  "4dde805c813abbe5": ["Usunąć grupę „", ["name"], "”?"],
+  "b9de69a9531f55bb": "Jej wątki wrócą na główną listę. Żaden wątek nie zostanie usunięty.",
+  "33962348ad3d9796": "Przeciągnij tu wątki",
+  "669c784b985cb4fd": "Prace nad wydaniem",
+  "f890146a188a88d1": "Nowa grupa",
+  "9061c9db0c7c9863": "Zmień nazwę grupy",
+  "0a75196df2aa988a": "Utwórz grupę",
+  "fdc11021c5b6394b": "Czerwony",
+  "c97d5420b0e8e85c": "Pomarańczowy",
+  "cc35fd299c0eb064": "Żółty",
+  "2643d950f242d2e4": "Zielony",
+  "2386b77c61b87b05": "Morski",
+  "f78df56be9c317a2": "Niebieski",
+  "f8c701cd74cd893c": "Fioletowy",
+  "70fa0f2b9aad63ad": "Różowy",
+  "acddde18cffaf642": "Przenieś do grupy",
+  "78b96e6088c4cb45": "Usuń z grupy",
+  "139c949712dcfe14": "Kolor",
+  "726c1ca1320813bf": "Nie udało się przenieść wątku",
+  "ab235d350836b376": "Nie udało się zmienić koloru wątku"
 }

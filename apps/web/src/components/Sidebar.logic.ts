@@ -1334,3 +1334,102 @@ export function sortScopedProjectsForSidebar<
       left.id.localeCompare(right.id),
   );
 }
+
+const SIDEBAR_THREAD_GROUP_PREFIX = "sidebar-thread-group-";
+
+/** Droppable id of a sidebar thread group's header. */
+export function sidebarThreadGroupDropId(groupId: string): string {
+  return `${SIDEBAR_THREAD_GROUP_PREFIX}${groupId}`;
+}
+
+type GroupableThread = {
+  readonly id: string;
+  readonly environmentId: string;
+  readonly groupId?: string | null | undefined;
+  readonly groupOrderKey?: string | null | undefined;
+};
+
+/**
+ * Sidebar thread groups in `groups` order. A group's threads sort by their group order key;
+ * unkeyed ones follow in input order. A thread naming a group that no longer exists is ungrouped.
+ */
+export function splitThreadsByUserGroup<
+  TGroup extends { readonly id: string },
+  TThread extends GroupableThread,
+>(
+  groups: readonly TGroup[],
+  threads: readonly TThread[],
+): {
+  readonly folders: ReadonlyArray<{ readonly group: TGroup; readonly threads: TThread[] }>;
+  readonly ungrouped: TThread[];
+} {
+  const membersById = new Map(groups.map((group) => [group.id, [] as TThread[]]));
+  const ungrouped: TThread[] = [];
+  for (const thread of threads) {
+    const members = thread.groupId == null ? undefined : membersById.get(thread.groupId);
+    (members ?? ungrouped).push(thread);
+  }
+  const folders = groups.map((group) => {
+    const members = membersById.get(group.id)!;
+    const keyed = members.filter((thread) => thread.groupOrderKey != null);
+    keyed.sort(
+      (left, right) =>
+        (left.groupOrderKey! < right.groupOrderKey!
+          ? -1
+          : left.groupOrderKey! > right.groupOrderKey!
+            ? 1
+            : 0) ||
+        left.id.localeCompare(right.id) ||
+        left.environmentId.localeCompare(right.environmentId),
+    );
+    return {
+      group,
+      threads: [...keyed, ...members.filter((thread) => thread.groupOrderKey == null)],
+    };
+  });
+  return { folders, ungrouped };
+}
+
+export type ThreadGroupDrop =
+  | {
+      readonly kind: "assign";
+      readonly groupId: string;
+      readonly assignments: ReadonlyArray<{ readonly key: string; readonly orderKey: string }>;
+    }
+  | { readonly kind: "leave" };
+
+/**
+ * What dropping `activeKey` on `overId` does to sidebar groups. Landing on a group header puts the
+ * thread first in it; landing on a grouped row places it beside that row. A grouped thread dropped
+ * anywhere else leaves its group. Null means groups are not involved.
+ */
+export function planThreadGroupDrop(input: {
+  readonly activeKey: string;
+  readonly overId: string;
+  /** The dragged row started above the row it landed on. */
+  readonly movingDown: boolean;
+  readonly folders: ReadonlyArray<{ readonly groupId: string; readonly keys: readonly string[] }>;
+  readonly groupOrderKeyByKey: ReadonlyMap<string, string | null>;
+}): ThreadGroupDrop | null {
+  const { activeKey, overId, folders } = input;
+  const source = folders.find((folder) => folder.keys.includes(activeKey));
+  const header = folders.find((folder) => sidebarThreadGroupDropId(folder.groupId) === overId);
+  const target = header ?? folders.find((folder) => folder.keys.includes(overId));
+  if (target === undefined) return source === undefined ? null : { kind: "leave" };
+  if (overId === activeKey) return null;
+  const ordered = target.keys.filter((key) => key !== activeKey);
+  const index = header ? 0 : ordered.indexOf(overId) + (input.movingDown ? 1 : 0);
+  ordered.splice(index, 0, activeKey);
+  const keysById = new Map(
+    ordered.map((key) => [key, input.groupOrderKeyByKey.get(key) ?? null] as const),
+  );
+  // Entering a group always writes the moved thread, even when its old key would fit.
+  if (source !== target) keysById.set(activeKey, null);
+  const assignments = planPinnedReorder({ orderedIds: ordered, keysById, movedId: activeKey });
+  if (source === target && assignments.length === 0) return null;
+  return {
+    kind: "assign",
+    groupId: target.groupId,
+    assignments: assignments.map(({ id, orderKey }) => ({ key: id, orderKey })),
+  };
+}

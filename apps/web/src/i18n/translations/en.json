@@ -22442,5 +22442,32 @@
         "other": ["Tried to check MCP servers ", ["count"], " times"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Rename group",
+  "fdfb2d08d096ce4e": "Color",
+  "3026ad2d799b6f53": "None",
+  "8c59b20c09136517": "Move group up",
+  "aad56c52d5fc9c1d": "Move group down",
+  "f5abe37d221769d7": "New group…",
+  "271a68d16e86b149": "Delete group",
+  "4dde805c813abbe5": ["Delete group \"", ["name"], "\"?"],
+  "b9de69a9531f55bb": "Its threads move back to the main list. No threads are deleted.",
+  "33962348ad3d9796": "Drag threads here",
+  "669c784b985cb4fd": "Release work",
+  "f890146a188a88d1": "New group",
+  "9061c9db0c7c9863": "Rename group",
+  "0a75196df2aa988a": "Create group",
+  "fdc11021c5b6394b": "Red",
+  "c97d5420b0e8e85c": "Orange",
+  "cc35fd299c0eb064": "Yellow",
+  "2643d950f242d2e4": "Green",
+  "2386b77c61b87b05": "Teal",
+  "f78df56be9c317a2": "Blue",
+  "f8c701cd74cd893c": "Purple",
+  "70fa0f2b9aad63ad": "Pink",
+  "acddde18cffaf642": "Move to group",
+  "78b96e6088c4cb45": "Remove from group",
+  "139c949712dcfe14": "Color",
+  "726c1ca1320813bf": "Failed to move thread",
+  "ab235d350836b376": "Failed to change thread color"
 }

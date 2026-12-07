@@ -22802,5 +22802,32 @@
         "other": ["Versucht, MCP-Server ", ["count"], "-mal zu prüfen"]
       }
     ]
-  ]
+  ],
+  "e383e5fef833243b": "Gruppe umbenennen",
+  "fdfb2d08d096ce4e": "Farbe",
+  "3026ad2d799b6f53": "Keine",
+  "8c59b20c09136517": "Gruppe nach oben",
+  "aad56c52d5fc9c1d": "Gruppe nach unten",
+  "f5abe37d221769d7": "Neue Gruppe…",
+  "271a68d16e86b149": "Gruppe löschen",
+  "4dde805c813abbe5": ["Gruppe „", ["name"], "“ löschen?"],
+  "b9de69a9531f55bb": "Ihre Threads kehren in die Hauptliste zurück. Es werden keine Threads gelöscht.",
+  "33962348ad3d9796": "Threads hierher ziehen",
+  "669c784b985cb4fd": "Release-Arbeit",
+  "f890146a188a88d1": "Neue Gruppe",
+  "9061c9db0c7c9863": "Gruppe umbenennen",
+  "0a75196df2aa988a": "Gruppe erstellen",
+  "fdc11021c5b6394b": "Rot",
+  "c97d5420b0e8e85c": "Orange",
+  "cc35fd299c0eb064": "Gelb",
+  "2643d950f242d2e4": "Grün",
+  "2386b77c61b87b05": "Petrol",
+  "f78df56be9c317a2": "Blau",
+  "f8c701cd74cd893c": "Lila",
+  "70fa0f2b9aad63ad": "Rosa",
+  "acddde18cffaf642": "In Gruppe verschieben",
+  "78b96e6088c4cb45": "Aus Gruppe entfernen",
+  "139c949712dcfe14": "Farbe",
+  "726c1ca1320813bf": "Thread konnte nicht verschoben werden",
+  "ab235d350836b376": "Threadfarbe konnte nicht geändert werden"
 }
